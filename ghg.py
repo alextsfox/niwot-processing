@@ -117,7 +117,7 @@ def group_column_metadata(
     }
 
 
-def parse_ghg_file(ghg_path: str | Path) -> Tuple[pd.DataFrame, GHGMetadata]:
+def read_licor_ghg(ghg_path: str | Path) -> Tuple[pd.DataFrame, GHGMetadata]:
     """
     Parse a LI-COR .ghg zip archive in memory.
 
@@ -184,6 +184,7 @@ def parse_ghg_file(ghg_path: str | Path) -> Tuple[pd.DataFrame, GHGMetadata]:
 
         return df, metadata_obj
 
+__all__ = ["read_licor_ghg"]
 
 if __name__ == "__main__":
     from tqdm import tqdm
@@ -191,7 +192,7 @@ if __name__ == "__main__":
 
     dfs: list[pd.DataFrame] = []
     for file in tqdm(files):
-        df, meta = parse_ghg_file(file)
+        df, meta = read_licor_ghg(file)
         df = df.iloc[::10]
         df.index = df.index - pd.Timedelta(hours=7)
         dfs.append(df)
