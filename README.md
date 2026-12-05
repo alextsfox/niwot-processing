@@ -4,7 +4,7 @@ Scripts and modules for processing Niwot Ridge flux data
 
 ### pyprep
 
-Wrapper around the NIDAS `prep` utility to convert NIDAS .dat files into .parquet or pandas dataframes.
+Wrapper around the NIDAS `prep` utility to convert NIDAS .dat files into .parquet or pandas dataframes. Handles both `.dat` and `.dat.bz2` files.
 
 * CLI usage: `pyprep FILE [FILE ...] --outdir OUTDIR` will write `<start>_<rate>.parquet` files
 * Library usage: `from pyprep import read_nidas_dat` 
