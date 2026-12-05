@@ -1,6 +1,3 @@
-# s_co2_ap200(r,:)=s_co2_ap200_uncorrected(r,:)-525;
-# s_h2o_ap200(r,:)=s_h2o_ap200_uncorrected(r,:)./2;
-
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from os import cpu_count
@@ -45,8 +42,6 @@ def process_raw_ap200_data(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
         cycle_time_s=cycle_time_s,
     )
     return df, span, zero
-
-
 
 def _interpolate_to_regular_grid(
     df: pd.DataFrame,
@@ -161,6 +156,6 @@ if __name__ == "__main__":
     df, span, zero = process_raw_ap200_data(df_raw)
 
     print(span)
-    plt.savefig("/home/alfo1009/processing/ap200/ap200_plot.png")
+    plt.savefig("/home/alfo1009/processing/figs/ap200_plot.png")
 
     

@@ -2,6 +2,9 @@
 
 Scripts and modules for processing Niwot Ridge flux data
 
+### figs
+place to stash figures. Figures not tracked by git.
+
 ### pyprep
 
 Wrapper around the NIDAS `prep` utility to convert NIDAS .dat files into .parquet or pandas dataframes. Handles both `.dat` and `.dat.bz2` files.
