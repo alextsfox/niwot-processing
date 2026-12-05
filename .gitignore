@@ -1,0 +1,7 @@
+**.parquet
+**.png
+**.pyc
+**.log
+**.egg-info
+**/__pycache__
+
