@@ -24,7 +24,8 @@ def process_raw_ap200_data(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
         Processed AP200 data with averaged measurements for each valve position and interpolated to a regular time grid, span data, and zero data.
     """
     df = df.copy()  # don't mutate the caller's frame (the offsets below would stack across repeated calls)
-    # Apparently there's just a permanent offset in the raw CO2 and H2O measurements that we need to fix in post
+    
+    # reference: /home/sburns/matlab/m/tower_proc/load_ap200_data.m
     df["ap200.co2"] = df["ap200.co2"] - 525
     df["ap200.h2o"] = df["ap200.h2o"] / 2
 
@@ -115,7 +116,6 @@ def _interpolate_to_regular_grid(
     # linterp to even measurement times
     grid = pd.date_range(start=df.index.min().floor(f"{cycle_time_s}s"), end=df.index.max().ceil(f"{cycle_time_s}s"), freq=f"{cycle_time_s}s", name="TIMESTAMP")
     union_idx = df.index.union(grid).drop_duplicates()
-    print(df.loc[df.index.duplicated(keep=False)])
     df = (
         df.reindex(union_idx)
         .sort_index()
@@ -151,11 +151,9 @@ if __name__ == "__main__":
 
     df_raw = pd.read_parquet(test_file)
 
-    # problem: valve 1 datapoint appears 2 minutes after the measurements were taken, too close to the next measurement set
-    # problem: 
     df, span, zero = process_raw_ap200_data(df_raw)
 
-    print(span)
+    df.filter(regex="ap200.co2").plot(figsize=(12, 6))
     plt.savefig("/home/alfo1009/processing/figs/ap200_plot.png")
 
     

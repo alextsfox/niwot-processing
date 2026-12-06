@@ -33,3 +33,7 @@ from pyprep import read_nidas_das
 df, _ = read_nidas_dat(fn, rates="2Hz")
 ap200, span, zero = process_raw_ap200_data(df)
 ```
+
+### storage\_profiles.py
+
+Functions for computing storage profiles
