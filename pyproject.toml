@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]          # 77+ needed for SPDX license strings
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "processing" 
+version = "0.1.0"
+description = "Ingest, preprocessing, flux computation and QC for Niwot Ridge eddy covariance data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Alexander Sharp Fox", email = "alexander.fox@montana.edu"}]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = [
+    "numpy",
+    "pandas>=2.2",
+    "pyarrow",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+dev = ["processing[test]", "ruff", "mypy"]
+notebook = ["jupyterlab", "matplotlib"]
+
+# [project.urls]
+# Repository = "<git URL, if any>"
+
+# ---- setuptools ----
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["processing*"]
+
+[tool.setuptools.package-data]
+"processing.ingest.nidas" = ["*.json"]   # ships nidas_config_rates.json
+
+# ---- ruff ----
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY", "D"]
+ignore = ["D105", "D107"]              # magic methods / __init__ docstrings optional
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"*.ipynb" = ["D", "E501"]
+
+# ---- pytest ----
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--import-mode=importlib"]
+
+# ---- mypy (optional) ----
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true

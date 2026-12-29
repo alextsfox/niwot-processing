@@ -33,7 +33,7 @@ import pandas as pd
 try:
     from .constants import *
 except ImportError:
-    from constants import *
+    from processing.ingest.nidas.constants import *
 
 
 def _filename_start(filename: Path | str) -> datetime:

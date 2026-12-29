@@ -1,11 +1,10 @@
-## Niwot Pirocessing
+## Niwot Processing
 
 Scripts and modules for processing Niwot Ridge flux data
 
-### figs
-place to stash figures. Figures not tracked by git.
+## ./src/processing/ingest
 
-### pyprep
+### nidas
 
 Wrapper around the NIDAS `prep` utility to convert NIDAS .dat files into .parquet or pandas dataframes. Handles both `.dat` and `.dat.bz2` files.
 
@@ -34,6 +33,14 @@ df, _ = read_nidas_dat(fn, rates="2Hz")
 ap200, span, zero = process_raw_ap200_data(df)
 ```
 
-### storage\_profiles.py
+## ./src/processing/preprocess
 
-Functions for computing storage profiles
+Modules for preprocessing Niwot Ridge flux data, including cleaning and calibration of data after the initial ingestion from raw files.
+
+## ./src/processing/preprocess/flux
+
+Modules for computing fluxes from preprocessed Niwot Ridge data.
+
+## ./src/processing/preprocess/postprocess
+
+Modules for postprocessing Niwot Ridge flux data, including final adjustments and quality control after flux computations.

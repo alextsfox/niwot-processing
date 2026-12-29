@@ -7,7 +7,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from tqdm import tqdm
 
-from pyprep import read_nidas_dat
+from processing.ingest.nidas import read_nidas_dat
+
+# TODO: add height information, probably can be found in /home/sburns/matlab/m/niwot_ridge/calc_co2_storage_ap200.m
+# TODO: rename columns to something like ap200.<varname>_<height>cm
 
 def process_raw_ap200_data(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """
@@ -125,6 +128,8 @@ def _interpolate_to_regular_grid(
 
     return df, span, zero
 
+__all__ = ["process_raw_ap200_data"]
+
 if __name__ == "__main__":
     test_file = Path("/tmp/ap200/ap200.parquet")
     if not test_file.exists():
@@ -153,7 +158,7 @@ if __name__ == "__main__":
 
     df, span, zero = process_raw_ap200_data(df_raw)
 
-    df.filter(regex="ap200.co2").plot(figsize=(12, 6))
+    df.resample("30min").mean().filter(regex="ap200.co2").plot(figsize=(12, 6))
     plt.savefig("/home/alfo1009/processing/figs/ap200_plot.png")
 
     

@@ -22,6 +22,6 @@ Step (1) is performed by `parse_nidas_configs.py`, and step (2) is performed by 
 There is also a thin wrapper around `prep` (simply `pyprep.prep`) that allows reading NIDAS .dat files into pandas dataframes.
 """
 
-from .pyprep import read_nidas_dat, prep
+from .pyprep import prep, read_nidas_dat
 
 __all__ = ["read_nidas_dat", "prep"]
